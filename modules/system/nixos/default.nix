@@ -10,6 +10,7 @@
     ./openssh.nix
     ./packages.nix
     ./programs.nix
+    ./1password.nix
     ./security.nix
     ./services.nix
     ./swap.nix
