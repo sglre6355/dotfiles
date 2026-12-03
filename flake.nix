@@ -7,6 +7,10 @@
       url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs-system";
     };
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs-system";
+    };
 
     nixpkgs-home.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     home-manager = {
@@ -22,6 +26,7 @@
       self,
       nixpkgs-system,
       nix-darwin,
+      disko,
       nixpkgs-home,
       home-manager,
       llm-agents,
@@ -85,6 +90,17 @@
             inherit self username;
           };
         };
+        SGR-PCSB01 = nixpkgs-system.lib.nixosSystem {
+          system = "x86_64-linux";
+          modules = [
+            disko.nixosModules.disko
+            ./hosts/sgr-pcsb01/system.nix
+          ];
+          specialArgs = {
+            host = "SGR-PCSB01";
+            inherit self username;
+          };
+        };
       };
 
       homeConfigurations = {
@@ -101,6 +117,11 @@
         "sglre6355@SGR-PCSA01" = mkHome {
           system = "aarch64-linux";
           host = ./hosts/sgr-pcsa01/home.nix;
+        };
+
+        "sglre6355@SGR-PCSB01" = mkHome {
+          system = "x86_64-linux";
+          host = ./hosts/sgr-pcsb01/home.nix;
         };
       };
     };
