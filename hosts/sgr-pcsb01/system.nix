@@ -13,6 +13,7 @@
     ../../modules/system/nixos/system.nix
     ../../modules/system/nixos/users.nix
     ../../modules/system/nixos/virtualization.nix
+    ../../modules/system/nixos/k3s.nix
     ./disko.nix
     ./hardware-configuration.nix
   ];
