@@ -1,4 +1,6 @@
 {
+  config,
+  lib,
   ...
 }:
 {
@@ -22,6 +24,12 @@
     [Link]
     WakeOnLan=magic
   '';
+
+  # Carrier without a DHCP server can keep startup incomplete.
+  systemd.services.NetworkManager-wait-online.serviceConfig.ExecStart = [
+    ""
+    "${lib.getExe' config.networking.networkmanager.package "nm-online"} -q"
+  ];
 
   programs.steam.enable = true;
 
