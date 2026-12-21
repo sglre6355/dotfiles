@@ -80,6 +80,17 @@
             inherit self username;
           };
         };
+        SGR-PCPC01 = nixpkgs-system.lib.nixosSystem {
+          system = "x86_64-linux";
+          modules = [
+            disko.nixosModules.disko
+            ./hosts/sgr-pcpc01/system.nix
+          ];
+          specialArgs = {
+            host = "SGR-PCPC01";
+            inherit self username;
+          };
+        };
         SGR-PCSA01 = nixpkgs-system.lib.nixosSystem {
           system = "aarch64-linux";
           modules = [
@@ -112,6 +123,11 @@
         "sglre6355@SGR-PCPB01" = mkHome {
           system = "x86_64-linux";
           host = ./hosts/sgr-pcpb01/home.nix;
+        };
+
+        "sglre6355@SGR-PCPC01" = mkHome {
+          system = "x86_64-linux";
+          host = ./hosts/sgr-pcpc01/home.nix;
         };
 
         "sglre6355@SGR-PCSA01" = mkHome {
