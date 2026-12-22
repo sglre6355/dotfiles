@@ -20,6 +20,7 @@
 
   home.packages = with pkgs; [
     audacity
+    bambu-studio
     prismlauncher
     osu-lazer-bin
   ];
