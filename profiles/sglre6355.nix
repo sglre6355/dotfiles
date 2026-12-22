@@ -2,6 +2,7 @@
   lib,
   pkgs,
   hostPlatform,
+  llmAgentsPkgs,
   ...
 }:
 {
@@ -41,6 +42,8 @@
     google-cloud-sdk
 
     unar
+
+    llmAgentsPkgs.claude-desktop
   ];
 
   programs.zsh.initContent = /* zsh */ ''
