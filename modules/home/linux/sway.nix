@@ -117,6 +117,9 @@ in
         "${modifier}+Shift+s" =
           "exec ${lib.getExe pkgs.grim} -g \"$(${lib.getExe pkgs.slurp})\" - | ${lib.getExe' pkgs.wl-clipboard "wl-copy"}";
 
+        # Toggle idle inhibitor
+        "${modifier}+i" = "exec ${idleInhibitToggle}";
+
         # Lock screen
         "${modifier}+l" = "exec ${lib.getExe pkgs.swaylock} -f";
         # Lock screen and suspend
