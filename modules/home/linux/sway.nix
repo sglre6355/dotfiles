@@ -95,6 +95,21 @@ in
         "${modifier}+Control+Shift+Up" = "move workspace to output up";
         "${modifier}+Control+Shift+Right" = "move workspace to output right";
 
+        # Move the pointer from the keyboard
+        "Alt+Control+Left" = "seat - cursor move -100 0";
+        "Alt+Control+Down" = "seat - cursor move 0 100";
+        "Alt+Control+Up" = "seat - cursor move 0 -100";
+        "Alt+Control+Right" = "seat - cursor move 100 0";
+        "Alt+Control+Shift+Left" = "seat - cursor move -20 0";
+        "Alt+Control+Shift+Down" = "seat - cursor move 0 20";
+        "Alt+Control+Shift+Up" = "seat - cursor move 0 -20";
+        "Alt+Control+Shift+Right" = "seat - cursor move 20 0";
+        # Left and right click, held for as long as the key is
+        "--no-repeat F9" = "seat - cursor press button1";
+        "--release F9" = "seat - cursor release button1";
+        "--no-repeat F10" = "seat - cursor press button3";
+        "--release F10" = "seat - cursor release button3";
+
         "--locked XF86AudioRaiseVolume" =
           "exec ${lib.getExe' pkgs.wireplumber "wpctl"} set-volume @DEFAULT_SINK@ 5%+";
         "--locked XF86AudioLowerVolume" =
